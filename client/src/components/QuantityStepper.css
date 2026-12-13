@@ -1,0 +1,37 @@
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-ink);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  height: 36px;
+}
+
+.qty-stepper__btn {
+  width: 34px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ink-primary);
+  transition: background-color var(--t-fast) var(--ease-editorial);
+}
+
+.qty-stepper__btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+
+.qty-stepper__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.qty-stepper__val {
+  min-width: 30px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+}

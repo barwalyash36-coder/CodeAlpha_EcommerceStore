@@ -1,0 +1,30 @@
+.atelier-loader {
+  min-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 3rem 1rem;
+  color: var(--ink-secondary);
+}
+
+.atelier-loader--compact {
+  min-height: 160px;
+  padding: 2rem 1rem;
+}
+
+.atelier-loader__spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--border-hairline);
+  border-top-color: var(--accent);
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
