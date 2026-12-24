@@ -316,3 +316,9 @@
     display: grid;
   }
 }
+
+@media (max-width: 640px) {
+  .nav-submark {
+    display: none;
+  }
+}

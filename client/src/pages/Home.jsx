@@ -20,13 +20,12 @@ export function Home() {
   const [totalCount, setTotalCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [retryTick, setRetryTick] = useState(0);
 
   useEffect(() => {
     let active = true;
 
     async function loadShowcase() {
-      setLoading(true);
-      setError('');
       try {
         const [featRes, latestRes] = await Promise.all([
           productService.getProducts({ featured: 'true', limit: 4 }),
@@ -39,6 +38,7 @@ export function Home() {
         setFeaturedProducts(featList);
         setLatestArrivals(latestList);
         setTotalCount(latestRes.pagination?.total ?? latestList.length);
+        setError('');
       } catch (err) {
         if (active) {
           setError(err.userMessage || 'Unable to load catalog from server.');
@@ -52,7 +52,13 @@ export function Home() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [retryTick]);
+
+  const handleRetry = () => {
+    setLoading(true);
+    setError('');
+    setRetryTick((t) => t + 1);
+  };
 
   const leadFeatured = featuredProducts[0];
   const secondaryFeatured = featuredProducts.slice(1, 4);
@@ -212,6 +218,9 @@ export function Home() {
           <div className="catalog-empty">
             <h3 className="font-display">Unable to load studio objects</h3>
             <p>{error}</p>
+            <button type="button" className="btn btn-primary" onClick={handleRetry}>
+              Retry
+            </button>
           </div>
         ) : featuredProducts.length === 0 ? (
           <div className="catalog-empty">

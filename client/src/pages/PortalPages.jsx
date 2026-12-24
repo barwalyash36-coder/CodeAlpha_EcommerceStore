@@ -332,6 +332,11 @@ export function AuthPage({ mode = 'login' }) {
     e.preventDefault();
     setError('');
 
+    if (isRegister && name.trim().length < 2) {
+      setError('Full name must be at least 2 characters.');
+      return;
+    }
+
     if (isRegister && password !== confirmPassword) {
       setError('Passwords do not match.');
       return;
@@ -347,7 +352,7 @@ export function AuthPage({ mode = 'login' }) {
           password,
           confirmPassword,
         });
-        showToast('Account created. Welcome to Atelier.', 'success');
+        showToast('Account created. Welcome to CARTLY.', 'success');
       } else {
         data = await login({ email: email.trim(), password });
         showToast(`Signed in as ${data.user.name}.`, 'success');
@@ -368,13 +373,13 @@ export function AuthPage({ mode = 'login' }) {
         <div className="auth-visual">
           <img
             src="/images/hero-campaign.jpg"
-            alt="Atelier flagship collection backdrop"
+            alt="CARTLY flagship collection backdrop"
             className="auth-visual__img"
           />
           <div className="auth-visual__caption glass-dark">
-            <span className="micro-label">ATELIER // ACCESS</span>
+            <span className="micro-label">CARTLY // ACCOUNT</span>
             <h2 className="font-display">
-              {isRegister ? 'Join the Studio Archive' : 'Welcome Back to Atelier'}
+              {isRegister ? 'Create Your CARTLY Account' : 'Welcome Back to CARTLY'}
             </h2>
             <p>Track COD orders, manage deliveries, and access saved studio preferences.</p>
           </div>
@@ -474,7 +479,7 @@ export function AuthPage({ mode = 'login' }) {
           </button>
 
           <p className="auth-switch">
-            {isRegister ? 'Already registered?' : 'New to Atelier?'}{' '}
+            {isRegister ? 'Already registered?' : 'New to CARTLY?'}{' '}
             <Link
               to={
                 isRegister

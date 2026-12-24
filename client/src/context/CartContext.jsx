@@ -4,7 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import * as cartService from '../services/cartService';
 import * as productService from '../services/productService';
 
-const STORAGE_KEY = 'codealpha_atelier_cart_v1';
+const STORAGE_KEY = 'cartly_guest_cart_v1';
 
 function readGuestCart() {
   try {
@@ -68,6 +68,7 @@ export function CartProvider({ children }) {
 
   const syncedUserRef = useRef(null);
   const syncInFlightRef = useRef(false);
+  const syncPromiseRef = useRef(null);
 
   const showToast = useCallback((message, tone = 'success') => {
     setToast({ id: Date.now(), message, tone });
@@ -102,6 +103,9 @@ export function CartProvider({ children }) {
     if (!isAuthenticated) {
       return;
     }
+    if (syncPromiseRef.current) {
+      await syncPromiseRef.current;
+    }
     setCartLoading(true);
     try {
       const res = await cartService.getCart();
@@ -120,6 +124,7 @@ export function CartProvider({ children }) {
     if (!isAuthenticated || !user?._id) {
       if (syncedUserRef.current !== null) {
         syncedUserRef.current = null;
+        syncPromiseRef.current = null;
         setServerTotals(null);
         setWarnings([]);
         setItems(readGuestCart());
@@ -135,7 +140,7 @@ export function CartProvider({ children }) {
     const pendingGuestItems = readGuestCart();
     clearGuestStorage();
 
-    (async () => {
+    syncPromiseRef.current = (async () => {
       setCartLoading(true);
       let mergeWarningCount = 0;
 
@@ -167,6 +172,7 @@ export function CartProvider({ children }) {
         showToast(error.userMessage || 'Unable to sync cart with server.', 'danger');
       } finally {
         syncInFlightRef.current = false;
+        syncPromiseRef.current = null;
         setCartLoading(false);
       }
     })();

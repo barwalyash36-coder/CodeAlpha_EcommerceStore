@@ -1,6 +1,11 @@
 import axios from 'axios';
 
-export const TOKEN_STORAGE_KEY = 'codealpha_atelier_token_v1';
+export const TOKEN_STORAGE_KEY = 'cartly_auth_token_v1';
+
+export function resolveApiBaseUrl(rawUrl = import.meta.env?.VITE_API_URL) {
+  const trimmed = (rawUrl || 'http://localhost:5000/api').trim().replace(/\/+$/, '');
+  return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
+}
 
 export function getStoredToken() {
   try {
@@ -34,6 +39,12 @@ export function extractErrorMessage(error, fallback = 'Something went wrong. Ple
   if (typeof data?.message === 'string' && data.message.trim()) {
     return data.message;
   }
+  if (error?.code === 'ECONNABORTED') {
+    return 'Server took too long to respond (cold start). Please try again in a moment.';
+  }
+  if (!error?.response && error?.request) {
+    return 'Unable to reach the backend server. Please check your connection or API URL.';
+  }
   if (typeof error?.message === 'string' && error.message.trim()) {
     return error.message;
   }
@@ -41,11 +52,11 @@ export function extractErrorMessage(error, fallback = 'Something went wrong. Ple
 }
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: resolveApiBaseUrl(),
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 15000,
+  timeout: 60000,
 });
 
 api.interceptors.request.use((config) => {
@@ -65,7 +76,7 @@ api.interceptors.response.use(
 
     if (status === 401 && !isAuthAttempt && getStoredToken()) {
       clearStoredToken();
-      window.dispatchEvent(new CustomEvent('atelier:unauthorized'));
+      window.dispatchEvent(new CustomEvent('cartly:unauthorized'));
     }
 
     error.userMessage = extractErrorMessage(error);

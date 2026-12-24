@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
+import CartlyLogo from './CartlyLogo';
 import './Footer.css';
 
 export function Footer() {
@@ -19,11 +20,18 @@ export function Footer() {
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand-col">
-            <span className="micro-label footer-eyebrow">CODEALPHA // FLAGSHIP STORE</span>
-            <h2 className="font-display footer-wordmark">ATELIER</h2>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
+              <CartlyLogo variant="dark" size={38} />
+              <div>
+                <span className="micro-label footer-eyebrow">EVERYTHING YOU LOVE, ONE CART</span>
+                <h2 className="font-display footer-wordmark" style={{ margin: 0 }}>
+                  CARTLY
+                </h2>
+              </div>
+            </div>
             <p className="footer-desc">
-              Independent digital retail curated around tactile technology, vegetable-tanned carry,
-              and architectural home objects.
+              Modern, curated online shopping built around tactile technology, everyday carry, and
+              architectural home objects.
             </p>
           </div>
 
@@ -124,29 +132,29 @@ export function Footer() {
             <ul className="footer-list">
               <li>
                 <a href="#top" aria-label="Instagram placeholder">
-                  Instagram — @atelier.ca
+                  Instagram — @cartly.store
                 </a>
               </li>
               <li>
                 <a href="#top" aria-label="Behance placeholder">
-                  Behance — Studio Archive
+                  Behance — CARTLY Showcase
                 </a>
               </li>
               <li>
                 <a href="#top" aria-label="LinkedIn placeholder">
-                  LinkedIn — CodeAlpha Project
+                  LinkedIn — CARTLY Commerce
                 </a>
               </li>
               <li>
-                <span>support@codealpha-atelier.dev</span>
+                <span>support@cartly.store</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span className="font-mono">© 2026 ATELIER // CODEALPHA E-COMMERCE STORE</span>
-          <span className="micro-label">EDITORIAL COMMERCE · MERN STACK MVP</span>
+          <span className="font-mono">© 2026 CARTLY // EVERYTHING YOU LOVE, ONE CART.</span>
+          <span className="micro-label">MODERN DIGITAL RETAIL · SECURE CHECKOUT</span>
         </div>
       </div>
     </footer>

@@ -1,26 +1,26 @@
 :root {
   /* Core Surfaces & Ink */
-  --bg-canvas: #f6f4ef;
+  --bg-canvas: #f8fafc;
   --bg-surface: #ffffff;
-  --bg-subtle: #ece8df;
-  --bg-obsidian: #111111;
-  --bg-obsidian-soft: #1c1b19;
+  --bg-subtle: #eef2f6;
+  --bg-obsidian: #0f172a;
+  --bg-obsidian-soft: #1e293b;
 
-  --ink-primary: #111111;
-  --ink-secondary: #57534e;
-  --ink-muted: #8a847c;
-  --ink-on-dark: #f6f4ef;
-  --ink-on-dark-muted: #b8b1a7;
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --ink-on-dark: #f8fafc;
+  --ink-on-dark-muted: #94a3b8;
 
   /* Architectural Borders */
-  --border-hairline: #d6d1c7;
-  --border-ink: #111111;
-  --border-dark-subtle: rgba(246, 244, 239, 0.14);
+  --border-hairline: #e2e8f0;
+  --border-ink: #0f172a;
+  --border-dark-subtle: rgba(248, 250, 252, 0.14);
 
   /* Accent & Semantics */
-  --accent: #c2410c;
-  --accent-hover: #9a3412;
-  --accent-soft: rgba(194, 65, 12, 0.1);
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --accent-soft: rgba(249, 115, 22, 0.12);
   --status-success: #15803d;
   --status-success-bg: #ecfdf5;
   --status-warning: #b45309;

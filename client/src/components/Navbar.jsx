@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { LogOut, Menu, Search, ShoppingBag, User, X, ShieldCheck } from 'lucide-react';
 import { useCart } from '../hooks/useCart';
 import { useAuth } from '../hooks/useAuth';
+import CartlyLogo from './CartlyLogo';
 import './Navbar.css';
 
 export function Navbar() {
@@ -49,12 +50,10 @@ export function Navbar() {
       <div className="nav-shell glass-panel">
         {/* Brand Emblem */}
         <Link to="/" className="nav-brand" onClick={() => setMobileOpen(false)}>
-          <span className="nav-monogram" aria-hidden="true">
-            CA
-          </span>
+          <CartlyLogo variant="light" size={36} />
           <span className="nav-brand-text">
-            <span className="font-display nav-wordmark">ATELIER</span>
-            <span className="micro-label nav-submark">CODEALPHA // 01</span>
+            <span className="font-display nav-wordmark">CARTLY</span>
+            <span className="micro-label nav-submark">EVERYTHING YOU LOVE, ONE CART</span>
           </span>
         </Link>
 
@@ -66,12 +65,12 @@ export function Navbar() {
           >
             Catalog
           </NavLink>
-          <a href="/#featured" className="nav-link">
+          <Link to="/#featured" className="nav-link">
             Featured
-          </a>
-          <a href="/#arrivals" className="nav-link">
+          </Link>
+          <Link to="/#arrivals" className="nav-link">
             Arrivals
-          </a>
+          </Link>
           {isAuthenticated && (
             <NavLink
               to="/orders"

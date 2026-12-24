@@ -28,23 +28,38 @@ export function AuthProvider({ children }) {
       return undefined;
     }
 
-    authService
-      .getMe()
-      .then((res) => {
+    const hydrateUser = async () => {
+      try {
+        const res = await authService.getMe();
         if (active) {
           setUser(res.user || null);
         }
-      })
-      .catch(() => {
-        if (active) {
-          clearSession();
+      } catch (err) {
+        const status = err?.response?.status;
+        if (status === 401 || status === 403) {
+          if (active) clearSession();
+        } else {
+          // Retry once on transient network or cold-start errors before giving up
+          await new Promise((resolve) => window.setTimeout(resolve, 1500));
+          if (!active) return;
+          try {
+            const retryRes = await authService.getMe();
+            if (active) setUser(retryRes.user || null);
+          } catch (retryErr) {
+            const retryStatus = retryErr?.response?.status;
+            if (active && (retryStatus === 401 || retryStatus === 403)) {
+              clearSession();
+            }
+          }
         }
-      })
-      .finally(() => {
+      } finally {
         if (active) {
           setLoading(false);
         }
-      });
+      }
+    };
+
+    hydrateUser();
 
     return () => {
       active = false;
@@ -55,8 +70,8 @@ export function AuthProvider({ children }) {
     const onUnauthorized = () => {
       clearSession();
     };
-    window.addEventListener('atelier:unauthorized', onUnauthorized);
-    return () => window.removeEventListener('atelier:unauthorized', onUnauthorized);
+    window.addEventListener('cartly:unauthorized', onUnauthorized);
+    return () => window.removeEventListener('cartly:unauthorized', onUnauthorized);
   }, [clearSession]);
 
   const login = useCallback(

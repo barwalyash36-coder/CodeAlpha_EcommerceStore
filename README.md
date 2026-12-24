@@ -1,6 +1,6 @@
-# ATELIER // CodeAlpha E-commerce Store
+# CARTLY — Everything You Love, One Cart.
 
-A full-stack MERN (MongoDB, Express.js, React + Vite, Node.js) e-commerce web application built for the **CodeAlpha Full Stack Development Internship**.
+A full-stack MERN (MongoDB, Express.js, React + Vite, Node.js) e-commerce web application.
 
 Designed with an **Editorial Commerce × Modern Brutalism × Selective Glassmorphism** visual system, pairing an asymmetric storefront with transactional MongoDB Atlas order processing, server-side stock enforcement, and role-based administration.
 

@@ -14,7 +14,7 @@ router.get('/', (req, res) => {
   res.status(isHealthy ? 200 : 503).json({
     success: isHealthy,
     message: isHealthy
-      ? 'CodeAlpha E-commerce Store API and MongoDB are healthy'
+      ? 'CARTLY Store API and MongoDB are healthy'
       : 'API server is running, but MongoDB is not connected',
     server: {
       status: 'running',

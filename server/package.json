@@ -1,7 +1,7 @@
 {
   "name": "codealpha-ecommerce-server",
   "version": "1.0.0",
-  "description": "Backend API server for CodeAlpha E-commerce Store",
+  "description": "Backend API server for CARTLY E-commerce Store",
   "main": "server.js",
   "engines": {
     "node": ">=20.0.0"
