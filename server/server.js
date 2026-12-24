@@ -78,6 +78,10 @@ async function startServer() {
     );
   });
 
+  // Keep-alive > 60s prevents premature socket resets behind Render's reverse proxy
+  server.keepAliveTimeout = 65000;
+  server.headersTimeout = 66000;
+
   const shutdown = async (signal) => {
     console.log(`${signal} received. Shutting down gracefully...`);
     server.close(async () => {

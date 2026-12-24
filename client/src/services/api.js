@@ -69,9 +69,27 @@ api.interceptors.request.use((config) => {
 
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
+    const config = error?.config;
     const status = error?.response?.status;
-    const reqUrl = error?.config?.url || '';
+    const method = (config?.method || 'get').toLowerCase();
+    const isTransient =
+      !error?.response ||
+      error?.code === 'ECONNABORTED' ||
+      status === 502 ||
+      status === 503 ||
+      status === 504;
+
+    if (config && method === 'get' && isTransient) {
+      const retryCount = config._retryCount || 0;
+      if (retryCount < 2) {
+        config._retryCount = retryCount + 1;
+        await new Promise((resolve) => setTimeout(resolve, 1500 * config._retryCount));
+        return api(config);
+      }
+    }
+
+    const reqUrl = config?.url || '';
     const isAuthAttempt = reqUrl.includes('/auth/login') || reqUrl.includes('/auth/register');
 
     if (status === 401 && !isAuthAttempt && getStoredToken()) {
